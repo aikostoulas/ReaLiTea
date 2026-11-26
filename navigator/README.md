@@ -1,6 +1,6 @@
 # ReaLiTea Research Literacy Navigator
 
-Static, device-local prototype based on The ReaLiTea Project (2026), Professional Development Framework supplied by the user. Project page: https://www.realitea.info/frae.
+Static, device-local prototype based on The ReaLiTea Project (2026), ReaLiTea Framework for the Research Literacy of Language Teachers supplied by the user. Project page: https://www.realitea.info/frae.
 
 Content: five facets, 20 competence areas, 64 competences, 256 level descriptors. Four levels: Initial, Emerging, Advancing, Established. Descriptor wording and context questions were extracted from the supplied Markdown; source wording is retained. Planning prompts are adaptations. Regenerate content with `python import-framework.py source-framework-2026.md`.
 

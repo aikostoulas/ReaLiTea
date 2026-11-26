@@ -1,7 +1,7 @@
 # ReaLiTea — Research literacy self-assessment
 
 An interactive online instrument built on Parts II and III of the **ReaLiTea
-Professional Development Framework**. It supports language teachers in
+Framework for the Research Literacy of Language Teachers**. It supports language teachers in
 reflecting on their research literacy: one descriptor at a time, across
 5 facets, 20 subsections and 64 competences, at four cumulative levels
 (Initial, Emerging, Advancing, Established). Nothing is scored or graded; the
@@ -114,7 +114,7 @@ uses):
 
 ## Licence and funding
 
-The ReaLiTea Project. (2026). *ReaLiTea Professional Development Framework*.
+The ReaLiTea Project. (2026). *ReaLiTea Framework for the Research Literacy of Language Teachers*.
 Licensed CC BY-SA 4.0. This tool reproduces the framework's descriptors
 verbatim; it adds no levels, items or scores of its own.
 

@@ -1,6 +1,6 @@
 `ReaLiTea `
 
-`Professional Development Framework`
+`Framework for the Research Literacy of Language Teachers`
 
 `Target audience:`
 
@@ -18,7 +18,7 @@
 
 `You must give credit to the authors when you use these materials. Please do so as follows:`
 
-`The ReaLiTea Project. (2026). *ReaLiTea** Professional Development Framework*. Available online: [https://www.realitea.info/frae](https://www.realitea.info/frae)  `
+`The ReaLiTea Project. (2026). *ReaLiTea** Framework for the Research Literacy of Language Teachers*. Available online: [https://www.realitea.info/frae](https://www.realitea.info/frae)  `
 
 `This license does not apply to materials that are covered by other copyright laws and that are linked herein.`
 
@@ -98,7 +98,7 @@
 
 `# Introduction`
 
-`The ReaLiTea Professional Development Framework is designed to help language teachers reflect on their research literacy by identifying their strengths and priorities for professional skills and growth. It is premised on the belief that research literacy (i.e., the ability to meaningfully engage with the collective knowledge of the profession and contribute to it through practice-based research) can help teachers be more effective and agentic in their professional role, can lead to more effective teaching, and may prompt broader social change. `
+`The ReaLiTea Framework for the Research Literacy of Language Teachers is designed to help language teachers reflect on their research literacy by identifying their strengths and priorities for professional skills and growth. It is premised on the belief that research literacy (i.e., the ability to meaningfully engage with the collective knowledge of the profession and contribute to it through practice-based research) can help teachers be more effective and agentic in their professional role, can lead to more effective teaching, and may prompt broader social change. `
 
 `Language teaching is a situated and contextualized activity. This means that it takes place within a dense web of practices, beliefs, rules and more (an “ecology of ideas”, Vickers, 1968, p. 32; see also Bateson, 1987; Stelma & Kostoulas, 2021) that make certain courses of action possible and constrain others. Experience can help teachers become more effective in identifying affordances and challenging the constraints in their context, and this kind of experiential knowledge is valuable. However, it does come with three important limitations. Firstly, there is a danger of locking teaching into normative patterns (i.e., teaching that is defined by past experience or top-down pressure, sometimes emanating from outside the classroom). Moreover, it is generally restricted to a narrow horizon of possibility, the one that is defined by the limits of personal experience, unable to capitalize on the collective knowledge that is deposited in the professional and academic repositories. Perhaps most importantly, the valuable experiential knowledge that is generated in classrooms does not get widely disseminated, limiting existing scholarship to academic research.  `
 
@@ -172,7 +172,7 @@
 
 `## How to use the Framework`
 
-`The Research Literacy Development Framework is organised along the lines described above. It is divided into three parts, which deal with contextual information, language teacher research literacy, and research engagement. `
+`The ReaLiTea Framework for the Research Literacy of Language Teachers is organised along the lines described above. It is divided into three parts, which deal with contextual information, language teacher research literacy, and research engagement. `
 
 `Part I, Affordances and Constraints, which draws on Borg’s (2010) taxonomy of factors that impact research engagement, invites teachers to reflect on and document the various shaping influences that impact their research literacy. Following the lines suggested by Stelma and Kostoulas (2021), this information encompasses: (a) sociocultural beliefs associated with teachers and education; (b) institutional factors, such as division of labour and expectations, policies etc.; (c) aspects of the ‘small culture’ (Holliday, 1999) to which teachers belong; and (d) personal beliefs and attitudes associated with teaching and research. Taken together, these influences constitute the backdrop within which research literacy emerges.`
 
@@ -332,7 +332,7 @@
 
 `## How to use these descriptors`
 
-`The professional development framework has been designed to scaffold a long-term trajectory development, not to be consulted after every lesson or course. To that end, recommend that you (or the teachers you work with) assess their position on the framework at meaningful milestones such as annual appraisals or the beginnings and ends of taught modules, induction periods or mentoring cycles. As a rough guideline, a year between assessments is likely to allow enough varied experience to accumulate for a teacher's position on the framework to have plausibly shifted. Such pacing ensures that enough time has elapsed to make movement between levels visible, and it prevents conflating short-term success with durable development. Anchoring reassessment to already existing cycles, wherever possible, avoids adding parallel administrative burden to the teachers’ workload. `
+`The ReaLiTea Framework for the Research Literacy of Language Teachers has been designed to scaffold a long-term trajectory development, not to be consulted after every lesson or course. To that end, recommend that you (or the teachers you work with) assess their position on the framework at meaningful milestones such as annual appraisals or the beginnings and ends of taught modules, induction periods or mentoring cycles. As a rough guideline, a year between assessments is likely to allow enough varied experience to accumulate for a teacher's position on the framework to have plausibly shifted. Such pacing ensures that enough time has elapsed to make movement between levels visible, and it prevents conflating short-term success with durable development. Anchoring reassessment to already existing cycles, wherever possible, avoids adding parallel administrative burden to the teachers’ workload. `
 
 `We encourage you to use the descriptors that follow in a flexible way, based on your interests and priorities. In other words, you do not have to read everything in Section A before proceeding to Section B, nor do you need to assess your data generation competence (Section D2) before thinking about ethics (Section D4). `
 
