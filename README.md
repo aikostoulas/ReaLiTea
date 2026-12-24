@@ -21,6 +21,7 @@ Teachers, Modules 1–5) in [`modules/`](modules/) — see below.
 | `framework.json` | The framework's descriptors (64 competences × 4 levels) and the 32 Part I reflection questions, taken verbatim from *Developing the Research Literacy of Language Teachers* (v.3). Loaded by `index.html` at start-up. |
 | `modules/` | The WP3 self-study website (see below). |
 | `interview-companion/` | The Reflexive Interview Companion (see below). |
+| `likert-demonstrator/` | Interactive worked example of Likert scale scoring, reverse coding and item selection. |
 
 ## WP3 self-study modules (`modules/`)
 
@@ -56,6 +57,12 @@ Responses stay in the user's browser (`localStorage`); nothing is transmitted.
 The page loads its fonts from Google Fonts and the `docx` library from
 jsDelivr, so it needs a network connection. With Pages enabled on the root
 folder it appears at `…/interview-companion/`.
+
+## Likert scale demonstrator (`likert-demonstrator/`)
+
+A self-contained teaching resource accompanying [How to use Likert scales effectively](https://achilleaskostoulas.com/2014/02/03/designing-better-questionnaires-using-likert-scales/). Learners can vary the four illustrative responses, reverse-code the negatively worded item, and exclude the item that may measure behaviour rather than attitudes. The adjusted scores and possible range update immediately, with prompts for methodological reflection.
+
+The tool has no external dependencies and does not store or transmit responses. Open `likert-demonstrator/index.html` directly or use [the published demonstrator](https://resources.achilleaskostoulas.com/ReaLiTea/likert-demonstrator/).
 
 ## Running it
 
