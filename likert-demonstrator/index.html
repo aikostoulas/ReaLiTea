@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Likert scale demonstrator | Achilleas Kostoulas</title>
 <meta name="description" content="An interactive worked example of reverse coding, item selection and composite scores, for novice researchers using Likert scales.">
+<script>if(new URLSearchParams(location.search).get("embed")==="1")document.documentElement.classList.add("embedded");</script>
 <style>
 :root{color-scheme:light;--bg:#ebebef;--surface:#fff;--ink:#1c2930;--slate:#37505d;--muted:#4a5a64;--line:#d3d8df;--green:#2f6b5e;--soft:#dfeeea;--blue:#e2ebef;--warn:#7c4524;--warnbg:#f8eadd;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-size:16px;line-height:1.55}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink)}a{color:inherit;text-underline-offset:3px}button,input{font:inherit}button{cursor:pointer}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #ad6d36;outline-offset:3px}
@@ -21,6 +22,9 @@ footer{background:var(--ink);color:var(--bg);margin-top:30px;padding:27px 0;font
 @media(max-width:850px){.layout{grid-template-columns:1fr}.result-panel{position:static}.intro{padding-top:28px}.wrap{padding:0 14px}}
 @media(max-width:450px){.panel{padding:16px}.site-header{padding:14px}.choice{font-size:.76rem;min-height:64px}.response-grid{gap:4px}.score-table td,.score-table th{padding:8px 5px}.intro h1{font-size:2rem}.reflection{padding:17px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.embedded{background:#fff}.embedded body{background:#fff}.embedded .wrap{padding:0 6px;max-width:100%}.embedded .site-header,.embedded .intro, .embedded footer{display:none}.embedded .layout{gap:12px;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}.embedded .panel{border-radius:12px;padding:17px}.embedded .result-panel{position:static}.embedded .reflection{margin:12px 0 0;padding:14px 18px;font-size:.9rem}.embedded .questions fieldset{padding:12px 0 14px}.embedded .choice{min-height:54px}.embedded .setting{padding:8px 0}.embedded .settings{padding-top:12px}.embedded .section-title{font-size:1.15rem}.embedded .score-display{margin:10px 0 12px}.embedded .score-grid .stat-num{font-size:2rem}
+@media(max-width:850px){.embedded .layout{grid-template-columns:1fr}}
+@media(max-width:450px){.embedded .wrap{padding:0 1px}.embedded .panel{padding:12px}.embedded .questions legend{font-size:.95rem}.embedded .choice{min-height:54px;font-size:.73rem}}
 @media print{body{background:white}.site-header{color:var(--ink);background:white;border-bottom:1px solid #ccc}.layout{display:block}.result-panel{position:static;margin-top:12px}.panel{break-inside:avoid}.reset{display:none}footer{background:white;color:var(--ink)}footer a{color:var(--ink)}}
 </style>
 </head>
@@ -142,6 +146,14 @@ form.addEventListener('change',render);
 form.addEventListener('submit',e=>e.preventDefault());
 document.getElementById('reset').addEventListener('click',()=>{for(const [i,item] of ITEMS.entries())form.querySelector('input[name="item'+item.id+'"][value="'+DEFAULTS[i]+'"]').checked=true;reverse.checked=true;exclude.checked=false;render();});
 render();
+if(document.documentElement.classList.contains('embedded') && window.parent!==window){
+ const parentOrigin='https://achilleaskostoulas.com';
+ const publishHeight=()=>window.parent.postMessage({type:'likert-demonstrator:resize',height:Math.ceil(document.body.scrollHeight)},parentOrigin);
+ if('ResizeObserver' in window)new ResizeObserver(publishHeight).observe(document.body);
+ window.addEventListener('load',publishHeight);
+ window.addEventListener('resize',publishHeight);
+ publishHeight();
+}
 </script>
 </body>
 </html>
