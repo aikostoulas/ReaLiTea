@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Likert scale demonstrator | Achilleas Kostoulas</title>
+<meta name="description" content="An interactive worked example of reverse coding, item selection and composite scores, for novice researchers using Likert scales.">
+<style>
+:root{color-scheme:light;--bg:#ebebef;--surface:#fff;--ink:#1c2930;--slate:#37505d;--muted:#4a5a64;--line:#d3d8df;--green:#2f6b5e;--soft:#dfeeea;--blue:#e2ebef;--warn:#7c4524;--warnbg:#f8eadd;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-size:16px;line-height:1.55}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink)}a{color:inherit;text-underline-offset:3px}button,input{font:inherit}button{cursor:pointer}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #ad6d36;outline-offset:3px}
+.wrap{max-width:1160px;margin:auto;padding:0 24px}.site-header{background:var(--slate);color:white;border-radius:0 0 18px 18px;padding:17px 24px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;font-size:.95rem}.site-header a{font-weight:600}.site-header .tagline{font-size:.84rem;opacity:.93;margin:2px 0 0}.site-header nav{display:flex;gap:18px;flex-wrap:wrap}
+.intro{padding:42px 0 28px}.intro h1{font-size:clamp(2rem,4vw,3rem);font-weight:550;letter-spacing:-.04em;line-height:1.15;margin:0 0 12px}.intro p{max-width:76ch;color:var(--muted);margin:0}.layout{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:20px;align-items:start}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:18px;overflow:hidden;padding:24px;min-width:0}.section-title{font-size:1.36rem;line-height:1.2;font-weight:650;margin:0 0 9px}.note{font-size:.91rem;color:var(--muted);margin:0 0 12px}
+.questions fieldset{border:0;border-bottom:1px solid var(--line);padding:16px 0 18px;margin:0;min-width:0}.questions fieldset:last-child{border-bottom:0}.questions legend{float:left;width:100%;margin:0 0 10px;padding:0;font-size:1.03rem;font-weight:600;line-height:1.4}.item-id{color:var(--green);font-size:.86rem;font-weight:700;margin-right:8px}.response-grid{clear:both;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}.choice{position:relative;display:flex;align-items:center;justify-content:center;text-align:center;min-height:60px;padding:9px 5px;background:#f8f9fa;border:1px solid var(--line);border-radius:9px;cursor:pointer;font-size:.8rem;line-height:1.22}.choice:hover{border-color:var(--green)}.choice:has(input:checked){background:var(--soft);border:2px solid var(--green);padding:8px 4px;color:#1c5145;font-weight:650}.choice input{position:absolute;opacity:0;width:1px;height:1px}.choice:has(input:focus-visible){outline:3px solid #ad6d36;outline-offset:2px}.choice span{display:block}.choice small{display:block;font-size:.76rem;opacity:.8;margin-top:4px}
+fieldset.excluded{opacity:.68}.excluded .choice{cursor:default}.excluded-note{clear:both;display:none;margin:8px 0 0;color:var(--muted);font-size:.85rem}.excluded .excluded-note{display:block}
+.settings{border-top:1px solid var(--line);padding-top:18px;margin-top:8px}.setting{display:flex;gap:10px;align-items:flex-start;padding:11px 0;cursor:pointer}.setting input{margin-top:5px;width:18px;height:18px;accent-color:var(--green);flex:none}.setting strong{display:block;font-size:.98rem}.setting small{display:block;font-size:.85rem;color:var(--muted);line-height:1.4;margin-top:2px}
+.reset{border:1px solid var(--slate);background:white;color:var(--slate);border-radius:8px;font-weight:600;padding:9px 14px;margin-top:12px}.reset:hover{background:var(--blue)}
+.result-panel{position:sticky;top:16px}.score-display{background:var(--soft);border-radius:14px;padding:17px 18px;margin:14px 0 18px}.score-grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}.stat-label{font-size:.83rem;color:#35564d;font-weight:600;display:block}.stat-num{font-size:2.5rem;font-weight:650;letter-spacing:-.055em;font-variant-numeric:tabular-nums;line-height:1.1;display:block;margin-top:7px}.range-track{position:relative;height:9px;background:#bacdc7;border-radius:5px;margin:20px 0 7px}.range-marker{position:absolute;width:14px;height:20px;top:-6px;background:var(--green);border:2px solid white;box-shadow:0 0 0 1px var(--green);border-radius:4px;transform:translateX(-50%);left:8.33%;transition:left .2s ease}.range-caption{display:flex;justify-content:space-between;font-size:.78rem;color:#35564d}.direction{margin:12px 0 0;font-size:.88rem;color:#24473e}.direction.warning{color:var(--warn)}
+.table-wrap{overflow-x:auto}.score-table{width:100%;border-collapse:collapse;font-size:.89rem;font-variant-numeric:tabular-nums}.score-table th,.score-table td{padding:9px 8px;border-bottom:1px solid var(--line);text-align:left}.score-table th{color:var(--muted);font-size:.77rem;line-height:1.25;font-weight:650}.score-table td:nth-child(2),.score-table td:nth-child(3),.score-table th:nth-child(2),.score-table th:nth-child(3){text-align:right}.score-table tr.reversed td:last-child{color:var(--green);font-weight:700}.score-table tr.omitted{color:#697680;background:#f5f6f7}.score-table tfoot td{font-weight:700;background:var(--blue);border-bottom:0}.explain{margin:14px 0 0;font-size:.9rem;color:var(--muted)}.caution{border-left:4px solid #b7794b;background:var(--warnbg);border-radius:4px;padding:11px 13px;color:var(--warn);font-size:.88rem;margin-top:14px}.reflection{margin:22px 0 32px;padding:22px 24px;border-radius:14px;background:#dce0e6}.reflection h2{font-size:1.13rem;margin:0 0 7px}.reflection ul{margin:0;padding-left:22px;font-size:.94rem}.reflection li+li{margin-top:4px}
+footer{background:var(--ink);color:var(--bg);margin-top:30px;padding:27px 0;font-size:.86rem}footer p{margin:5px 0}footer a{color:white}.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;clip-path:inset(50%)}
+@media(max-width:850px){.layout{grid-template-columns:1fr}.result-panel{position:static}.intro{padding-top:28px}.wrap{padding:0 14px}}
+@media(max-width:450px){.panel{padding:16px}.site-header{padding:14px}.choice{font-size:.76rem;min-height:64px}.response-grid{gap:4px}.score-table td,.score-table th{padding:8px 5px}.intro h1{font-size:2rem}.reflection{padding:17px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media print{body{background:white}.site-header{color:var(--ink);background:white;border-bottom:1px solid #ccc}.layout{display:block}.result-panel{position:static;margin-top:12px}.panel{break-inside:avoid}.reset{display:none}footer{background:white;color:var(--ink)}footer a{color:var(--ink)}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="site-header">
+<div><a href="https://achilleaskostoulas.com/">Achilleas Kostoulas</a><p class="tagline">Applied Linguistics &amp; Language Teacher Education</p></div>
+<nav aria-label="Resource navigation"><a href="https://resources.achilleaskostoulas.com/">Resources</a><a href="https://achilleaskostoulas.com/2014/02/03/designing-better-questionnaires-using-likert-scales/">Read the accompanying post</a></nav>
+</header>
+<main>
+<section class="intro">
+<h1>Likert scale demonstrator</h1>
+<p>How do decisions about coding and item selection influence the score of a Likert scale? Experiment with four items from the science fiction questionnaire, and see what happens when you change the responses or the scoring procedure.</p>
+</section>
+<noscript><p class="caution">This demonstrator requires JavaScript. The accompanying article contains a worked example.</p></noscript>
+<div class="layout">
+<section class="panel" aria-labelledby="questions-title">
+<h2 class="section-title" id="questions-title">Respond to the questionnaire</h2>
+<p class="note">The initial responses are illustrative. Select a response for each item.</p>
+<form id="questionnaire">
+<div class="questions" id="questions"></div>
+<div class="settings">
+<h2 class="section-title">Scoring decisions</h2>
+<label class="setting"><input type="checkbox" id="reverse" checked><span><strong>Reverse-code item 17</strong><small>Align the negatively worded item with the positively worded items.</small></span></label>
+<label class="setting"><input type="checkbox" id="exclude"><span><strong>Exclude item 12</strong><small>This item may measure behaviour rather than attitudes.</small></span></label>
+<button class="reset" type="button" id="reset">Reset worked example</button>
+</div>
+</form>
+</section>
+<section class="panel result-panel" aria-labelledby="result-title">
+<h2 class="section-title" id="result-title">Calculate the composite score</h2>
+<div class="score-display">
+<div class="score-grid">
+<div><span class="stat-label">Composite score</span><output id="total" class="stat-num">5</output></div>
+<div><span class="stat-label">Possible range</span><span id="range" class="stat-num">4–16</span></div>
+</div>
+<div class="range-track" aria-hidden="true"><div class="range-marker" id="marker"></div></div>
+<div class="range-caption"><span id="lowest">4</span><span id="highest">16</span></div>
+<p class="direction" id="direction">Lower scores correspond to more positive attitudes, assuming the items measure the intended construct.</p>
+</div>
+<div class="table-wrap">
+<table class="score-table">
+<caption class="sr-only">Original and adjusted scores for each item</caption>
+<thead><tr><th scope="col">Item</th><th scope="col">Original</th><th scope="col">Adjusted</th></tr></thead>
+<tbody id="breakdown"></tbody>
+<tfoot><tr><td>Total</td><td id="original-total">8</td><td id="adjusted-total">5</td></tr></tfoot>
+</table>
+</div>
+<p id="calculation" class="explain">1 + 2 + 1 + (5 − 4) = 5</p>
+<p class="explain" id="coding-note">On this four-point scale, the reversed value is 5 minus the original value.</p>
+<div class="caution" id="validity-note">This is a fictional example, not a validated instrument. Item 12 may measure behaviour; decisions to retain or exclude items should draw on theory and evidence from piloting, not on the resulting score alone.</div>
+<p class="sr-only" aria-live="polite" aria-atomic="true" id="announcement"></p>
+</section>
+</div>
+<section class="reflection" aria-labelledby="reflection-title"><h2 id="reflection-title">Things to think about</h2>
+<ul><li>What happens to the score if item 17 is not reverse-coded? Why?</li><li>What changes when you exclude item 12? Can you directly compare totals from scales of different lengths?</li><li>What evidence would you need before deciding that these items measure a single construct?</li></ul></section>
+</main>
+</div>
+<footer><div class="wrap"><p><strong>Achilleas Kostoulas</strong> | Applied Linguistics and Language Teacher Education | <a href="https://www.achilleaskostoulas.com/">www.achilleaskostoulas.com</a></p><p>Teaching resource accompanying <a href="https://achilleaskostoulas.com/2014/02/03/designing-better-questionnaires-using-likert-scales/">How to use Likert scales effectively</a>. Responses are neither stored nor transmitted; all calculations run in your browser.</p></div></footer>
+<script>
+'use strict';
+const ITEMS=[
+{id:4,text:'I enjoy science fiction shows.'},
+{id:12,text:'I watch science fiction shows whenever I can.'},
+{id:16,text:'I am a science fiction fan.'},
+{id:17,text:'I dislike science fiction.'}
+];
+const OPTIONS=['Strongly agree','Agree','Disagree','Strongly disagree'];
+const DEFAULTS=[1,2,1,4];
+const form=document.getElementById('questionnaire');
+const questions=document.getElementById('questions');
+const reverse=document.getElementById('reverse');
+const exclude=document.getElementById('exclude');
+function calculate(values,doReverse,omitBehaviour){
+ const rows=ITEMS.map((item,i)=>({id:item.id,original:values[i],adjusted:item.id===17&&doReverse?5-values[i]:values[i],included:!(item.id===12&&omitBehaviour)}));
+ const active=rows.filter(row=>row.included);
+ return {rows,original:active.reduce((a,r)=>a+r.original,0),total:active.reduce((a,r)=>a+r.adjusted,0),min:active.length,max:active.length*4};
+}
+for(const [i,item] of ITEMS.entries()){
+ const fs=document.createElement('fieldset');
+ fs.id='item-'+item.id;
+ const legend=document.createElement('legend');
+ const number=document.createElement('span');number.className='item-id';number.textContent=item.id+'.';
+ legend.append(number,document.createTextNode(item.text));fs.append(legend);
+ const choices=document.createElement('div');choices.className='response-grid';
+ OPTIONS.forEach((text,j)=>{
+  const label=document.createElement('label');label.className='choice';
+  const input=document.createElement('input');input.type='radio';input.name='item'+item.id;input.value=String(j+1);input.checked=DEFAULTS[i]===j+1;input.defaultChecked=input.checked;
+  const span=document.createElement('span');span.textContent=text;const small=document.createElement('small');small.textContent=String(j+1);span.append(small);
+  label.append(input,span);choices.append(label);
+ });
+ fs.append(choices);if(item.id===12){const p=document.createElement('p');p.className='excluded-note';p.textContent='Excluded from both totals.';fs.append(p);}
+ questions.append(fs);
+}
+const set=(id,text)=>{document.getElementById(id).textContent=text;};
+function render(){
+ const values=ITEMS.map(item=>Number(form.querySelector('input[name="item'+item.id+'"]:checked').value));
+ const r=calculate(values,reverse.checked,exclude.checked);
+ const item12=document.getElementById('item-12');
+ item12.disabled=exclude.checked;item12.classList.toggle('excluded',exclude.checked);
+ set('total',r.total);set('range',r.min+'–'+r.max);set('lowest',r.min);set('highest',r.max);
+ document.getElementById('marker').style.left=((r.total-r.min)/(r.max-r.min)*100)+'%';
+ const direction=document.getElementById('direction');direction.classList.toggle('warning',!reverse.checked);
+ direction.textContent=reverse.checked?'Lower scores correspond to more positive attitudes, assuming the items measure the intended construct.':'The items are not coded in the same direction. Do not interpret this total as a coherent attitude score.';
+ const tbody=document.getElementById('breakdown');tbody.replaceChildren();
+ for(const row of r.rows){
+  const tr=document.createElement('tr');if(!row.included)tr.className='omitted';else if(row.id===17&&reverse.checked)tr.className='reversed';
+  const name=document.createElement('th');name.scope='row';name.textContent=row.id+(row.id===17&&reverse.checked?' (reversed)':row.included?'':' (excluded)');tr.append(name);
+  for(const value of [row.original,row.included?row.adjusted:'—']){const td=document.createElement('td');td.textContent=value;tr.append(td);}
+  tbody.append(tr);
+ }
+ set('original-total',r.original);set('adjusted-total',r.total);
+ set('calculation',r.rows.filter(row=>row.included).map(row=>row.id===17&&reverse.checked?'(5 − '+row.original+')':String(row.original)).join(' + ')+' = '+r.total);
+ set('coding-note',reverse.checked?'On this four-point scale, the reversed value is 5 minus the original value.':'Without reverse coding, agreement with a negative item contributes in the opposite direction to agreement with positive items.');
+ set('validity-note',exclude.checked?'With item 12 excluded, three items remain and the possible range is 3–12. This changes the scale: totals should not be compared directly with four-item totals. Exclusion requires theoretical and empirical justification.':'This is a fictional example, not a validated instrument. Item 12 may measure behaviour; decisions to retain or exclude items should draw on theory and evidence from piloting, not on the resulting score alone.');
+ set('announcement','Composite score '+r.total+'. Possible range '+r.min+' to '+r.max+'. '+(reverse.checked?'Item 17 reverse-coded.':'Item 17 not reverse-coded.')+' '+(exclude.checked?'Item 12 excluded.':'All four items included.'));
+}
+form.addEventListener('change',render);
+form.addEventListener('submit',e=>e.preventDefault());
+document.getElementById('reset').addEventListener('click',()=>{for(const [i,item] of ITEMS.entries())form.querySelector('input[name="item'+item.id+'"][value="'+DEFAULTS[i]+'"]').checked=true;reverse.checked=true;exclude.checked=false;render();});
+render();
+</script>
+</body>
+</html>
